@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NovaMind AI — Autonomous agents that read your tools, make decisions, and ship work — while you focus on what matters."/>
+  <title>NovaMind AI — Intelligence That Works For You</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,9 30,23 16,30 2,23 2,9' fill='%236855f6'/></svg>" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── ANIMATION LAYER ──────────────────────────────────────── -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ── ATMOSPHERE (fixed, z-index 0–1) ──────────────────── -->
+  <div class="noise"    aria-hidden="true"></div>
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="orb-wrap" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container navbar__inner">
+
+      <a href="/" class="navbar__logo" aria-label="NovaMind AI home">
+        <div class="navbar__logo-hex" aria-hidden="true"></div>
+        <span class="navbar__logo-text">NovaMind</span>
+      </a>
+
+      <nav class="navbar__links" role="navigation" aria-label="Primary">
+        <a href="#product"  class="nav-link">Product</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#workflow" class="nav-link">How It Works</a>
+        <a href="#pricing"  class="nav-link">Pricing</a>
+        <a href="#"         class="nav-link">Docs</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#" class="btn btn--ghost">Log in</a>
+        <a href="#" class="btn btn--primary">Get Started Free</a>
+      </div>
+
+      <button class="navbar__hamburger" id="menuToggle"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation" hidden>
+      <nav class="mobile-menu__links">
+        <a href="#product"  class="mobile-nav-link">Product</a>
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#workflow" class="mobile-nav-link">How It Works</a>
+        <a href="#pricing"  class="mobile-nav-link">Pricing</a>
+        <a href="#"         class="mobile-nav-link">Docs</a>
+      </nav>
+      <div class="mobile-menu__actions">
+        <a href="#" class="btn btn--ghost   btn--full">Log in</a>
+        <a href="#" class="btn btn--primary btn--full">Get Started Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ════════════════════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════════════════════ -->
+    <section class="section hero" id="hero" aria-label="Introduction">
+      <div class="container hero__inner">
+
+        <!-- LEFT — copy -->
+        <div class="hero__left">
+
+          <div class="hero__badge">
+            <div class="hero__badge-dot"></div>
+            <span class="hero__badge-text">Introducing NovaMind 2.0</span>
+            <span class="hero__badge-sep" aria-hidden="true">·</span>
+            <a href="#" class="hero__badge-link">See what's new →</a>
+          </div>
+
+          <h1 class="hero__headline char-split" id="heroHeadline">
+            <span class="word">Your&nbsp;</span><span class="word">entire&nbsp;</span><span class="word">workflow,</span><span class="line-break"></span>
+            <span class="word">run&nbsp;</span><span class="word">by&nbsp;</span><span class="word highlight">AI&nbsp;agents</span><span class="line-break"></span>
+            <span class="word">that&nbsp;</span><span class="word">never&nbsp;</span><span class="word">stop.</span>
+          </h1>
+
+          <p class="hero__subline">
+            NovaMind deploys intelligent agents across your tools — reading, deciding, and acting autonomously.
+            Less busywork. Sharper focus. Results in minutes, not hours.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="#" class="btn btn--primary btn--xl btn--magnetic">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0">
+                <path d="M8 1.5C4.41 1.5 1.5 4.41 1.5 8S4.41 14.5 8 14.5 14.5 11.59 14.5 8 11.59 1.5 8 1.5zm3.5 8.75H8.75V13.5h-1.5v-3.25H4l4-4.5 4 4.5z" fill="currentColor"/>
+              </svg>
+              Start free — no card needed
+            </a>
+            <a href="#" class="btn btn--hero-secondary btn--xl btn--magnetic">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0;opacity:.7">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M6.5 5.5l4 2.5-4 2.5V5.5z" fill="currentColor"/>
+              </svg>
+              Watch 90s demo
+            </a>
+          </div>
+
+          <div class="hero__proof">
+            <div class="hero__avatars" aria-label="User avatars">
+              <div class="hero__av hero__av--1" aria-hidden="true">SC</div>
+              <div class="hero__av hero__av--2" aria-hidden="true">MW</div>
+              <div class="hero__av hero__av--3" aria-hidden="true">PA</div>
+              <div class="hero__av hero__av--4" aria-hidden="true">JK</div>
+              <div class="hero__av hero__av--5" aria-hidden="true">AT</div>
+            </div>
+            <div class="hero__proof-divider" aria-hidden="true"></div>
+            <div class="hero__proof-text">
+              <span class="hero__proof-stars" aria-label="5 stars">★★★★★</span>
+              Loved by <strong>4,200+</strong> teams at Vercel, Notion &amp; Linear
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT — product card -->
+        <div class="hero__right">
+          <div class="hero__visual-wrap">
+
+            <!-- Floating badge TL -->
+            <div class="float-badge float-badge--tl" aria-hidden="true">
+              <div class="float-badge__icon float-badge__icon--green">⚡</div>
+              <div>
+                <div class="float-badge__value">8 min</div>
+                <div class="float-badge__label">avg. setup time</div>
+              </div>
+            </div>
+
+            <!-- Product card -->
+            <div class="product-card">
+
+              <div class="product-card__topbar">
+                <div class="product-card__dots">
+                  <div class="product-card__dot product-card__dot--red"></div>
+                  <div class="product-card__dot product-card__dot--yellow"></div>
+                  <div class="product-card__dot product-card__dot--green"></div>
+                </div>
+                <div class="product-card__url">app.novamind.ai / dashboard</div>
+              </div>
+
+              <div class="product-card__header">
+                <div class="product-card__header-left">
+                  <div class="product-card__icon" aria-hidden="true">🤖</div>
+                  <div>
+                    <div class="product-card__title">Q4 Planning Agent</div>
+                    <div class="product-card__subtitle">Workspace · Triggered 2 min ago</div>
+                  </div>
+                </div>
+                <div class="product-card__status">
+                  <div class="product-card__status-dot"></div>
+                  Running
+                </div>
+              </div>
+
+              <div class="product-card__metrics">
+                <div class="product-card__metric">
+                  <div class="metric__label">Tasks done</div>
+                  <div class="metric__value" id="metricTasks">0</div>
+                  <div class="metric__delta">↑ 12% this week</div>
+                </div>
+                <div class="product-card__metric">
+                  <div class="metric__label">Hrs saved</div>
+                  <div class="metric__value" id="metricHrs">0</div>
+                  <div class="metric__delta">↑ 9% this week</div>
+                </div>
+                <div class="product-card__metric">
+                  <div class="metric__label">Accuracy</div>
+                  <div class="metric__value" id="metricAcc">0%</div>
+                  <div class="metric__delta">↑ 0.3% this week</div>
+                </div>
+              </div>
+
+              <div class="product-card__feed">
+                <div class="feed__label">Agent activity</div>
+                <div class="feed__item feed__item--done">
+                  <div class="feed__icon feed__icon--done">✓</div>
+                  <div>
+                    <div class="feed__text"><strong>Read</strong> Slack #q4-planning — 34 messages parsed</div>
+                    <div class="feed__time">42s ago</div>
+                  </div>
+                </div>
+                <div class="feed__item feed__item--done">
+                  <div class="feed__icon feed__icon--done">✓</div>
+                  <div>
+                    <div class="feed__text"><strong>Summarised</strong> into 5 action items with owners</div>
+                    <div class="feed__time">28s ago</div>
+                  </div>
+                </div>
+                <div class="feed__item feed__item--active" id="activeFeedItem">
+                  <div class="feed__icon feed__icon--active" id="activeFeedIcon">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M6 1v2M6 9v2M1 6h2M9 6h2M2.93 2.93l1.41 1.41M7.66 7.66l1.41 1.41M2.93 9.07l1.41-1.41M7.66 4.34l1.41-1.41"
+                        stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div style="flex:1">
+                    <div class="feed__text" id="activeFeedText"><strong>Creating</strong> Jira tickets for each action item<span class="cursor"></span></div>
+                    <div class="feed__time">Now</div>
+                  </div>
+                </div>
+                <div class="feed__item feed__item--pending">
+                  <div class="feed__icon feed__icon--pending">○</div>
+                  <div>
+                    <div class="feed__text">Notify owners via Slack DM</div>
+                    <div class="feed__time">Pending approval</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-card__chart">
+                <div class="chart__header">
+                  <div class="chart__label">Tasks / Day (last 12)</div>
+                  <div class="chart__summary">↑ 28% avg</div>
+                </div>
+                <div class="chart__bars" id="chartBars" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Floating badge BR -->
+            <div class="float-badge float-badge--br" aria-hidden="true">
+              <div class="float-badge__icon float-badge__icon--violet">📊</div>
+              <div>
+                <div class="float-badge__value">$42k</div>
+                <div class="float-badge__label">saved this month</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="hero__scroll">
+        <div class="scroll-pill">
+          <div class="scroll-pill__track"></div>
+          Scroll to explore
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         LOGO STRIP
+    ════════════════════════════════════════════════════════ -->
+    <section class="logo-strip" id="logos" aria-label="Trusted by">
+      <div class="container">
+        <p class="logo-strip__label">Trusted by teams at world-class companies</p>
+        <div class="logo-strip__logos">
+          <span class="logo-item">Vercel</span>
+          <span class="logo-item">Notion</span>
+          <span class="logo-item">Linear</span>
+          <span class="logo-item">Stripe</span>
+          <span class="logo-item">Figma</span>
+          <span class="logo-item">Loom</span>
+          <span class="logo-item">Rippling</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         PRODUCT EXPLANATION
+    ════════════════════════════════════════════════════════ -->
+    <section class="section product" id="product" aria-label="Product overview">
+      <div class="container product__inner">
+
+        <div class="product__text reveal">
+          <p class="section-label">What is NovaMind?</p>
+          <h2 class="section-headline">Your workflow, on autopilot — without losing control</h2>
+          <p class="section-body">
+            NovaMind's AI agents sit inside your existing stack. They read context, make decisions, and take
+            actions — from drafting reports to filing tickets — all without you lifting a finger.
+          </p>
+          <ul class="product__bullets">
+            <li class="product__bullet">
+              <span class="bullet__icon" aria-hidden="true">◈</span>
+              <div><strong>Connects to 100+ tools</strong> — Slack, Notion, Jira, GitHub, and more</div>
+            </li>
+            <li class="product__bullet">
+              <span class="bullet__icon" aria-hidden="true">◈</span>
+              <div><strong>Context-aware reasoning</strong> — Reads your data before acting</div>
+            </li>
+            <li class="product__bullet">
+              <span class="bullet__icon" aria-hidden="true">◈</span>
+              <div><strong>Human-in-the-loop</strong> — You approve before anything critical ships</div>
+            </li>
+            <li class="product__bullet">
+              <span class="bullet__icon" aria-hidden="true">◈</span>
+              <div><strong>Audit trail built-in</strong> — Every action logged, explained, reversible</div>
+            </li>
+          </ul>
+          <a href="#" class="link-arrow">See full product overview →</a>
+        </div>
+
+        <div class="product__visual reveal reveal--delay-2">
+          <div class="product__visual-card">
+            <div class="agent-activity">
+              <div class="agent-step agent-step--done">
+                <span class="step-icon">✓</span>
+                <span>Fetched Slack thread #q4-planning</span>
+              </div>
+              <div class="agent-step agent-step--done">
+                <span class="step-icon">✓</span>
+                <span>Summarised 34 messages into 3 action items</span>
+              </div>
+              <div class="agent-step agent-step--active">
+                <span class="step-icon">⟳</span>
+                <span>Creating Jira tickets for each item…</span>
+              </div>
+              <div class="agent-step agent-step--pending">
+                <span class="step-icon">○</span>
+                <span>Awaiting your approval</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         FEATURES
+    ════════════════════════════════════════════════════════ -->
+    <section class="section features" id="features" aria-label="Features">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="section-header reveal">
+          <p class="section-label">Features</p>
+          <h2 class="section-headline">Everything you need.<br/>Nothing you don't.</h2>
+          <p class="section-subline">
+            Powerful enough for engineering teams. Simple enough for ops and marketing.
+          </p>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="features__stats reveal">
+          <div class="fstat">
+            <span class="fstat__value" data-target="847">0</span>
+            <span class="fstat__suffix">+</span>
+            <span class="fstat__label">Daily tasks automated</span>
+          </div>
+          <div class="fstat__divider" aria-hidden="true"></div>
+          <div class="fstat">
+            <span class="fstat__value" data-target="99">0</span>
+            <span class="fstat__suffix">%</span>
+            <span class="fstat__label">Accuracy rate</span>
+          </div>
+          <div class="fstat__divider" aria-hidden="true"></div>
+          <div class="fstat">
+            <span class="fstat__value" data-target="100">0</span>
+            <span class="fstat__suffix">+</span>
+            <span class="fstat__label">Native integrations</span>
+          </div>
+        </div>
+
+        <!-- ── SPOTLIGHT (hero) card ──────────────────────── -->
+        <div class="fc fc--spotlight glow-card reveal" data-glow-color="104,85,246">
+          <!-- Mouse-tracking glow overlay -->
+          <div class="glow-card__spotlight" aria-hidden="true"></div>
+
+          <!-- Left: copy -->
+          <div class="fc__body">
+            <div class="fc__icon-wrap fc__icon-wrap--violet" aria-hidden="true">
+              <!-- SVG: interconnected nodes -->
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="13" cy="5"  r="2.5" fill="currentColor" opacity=".9"/>
+                <circle cx="4"  cy="20" r="2.5" fill="currentColor" opacity=".9"/>
+                <circle cx="22" cy="20" r="2.5" fill="currentColor" opacity=".9"/>
+                <circle cx="13" cy="14" r="3.5" fill="currentColor"/>
+                <line x1="13" y1="7.5"  x2="13" y2="10.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+                <line x1="6"  y1="18.8" x2="10.5" y2="15.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+                <line x1="20" y1="18.8" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="fc__tag">Core capability</div>
+            <h3 class="fc__title">Multi-Agent Orchestration</h3>
+            <p class="fc__desc">
+              Deploy teams of specialised agents that collaborate, delegate subtasks, and quality-check each other's output — like a second team that never sleeps, never makes the same mistake twice.
+            </p>
+            <ul class="fc__bullets">
+              <li class="fc__bullet"><span class="fc__bullet-dot" aria-hidden="true"></span>Parallel task execution across agent teams</li>
+              <li class="fc__bullet"><span class="fc__bullet-dot" aria-hidden="true"></span>Automatic handoff and error recovery</li>
+              <li class="fc__bullet"><span class="fc__bullet-dot" aria-hidden="true"></span>Real-time inter-agent communication</li>
+            </ul>
+            <a href="#" class="fc__link">Explore orchestration →</a>
+          </div>
+
+          <!-- Right: live mini-visual -->
+          <div class="fc__visual" aria-hidden="true">
+            <div class="orch-diagram" id="orchDiagram">
+              <div class="orch-node orch-node--hub">
+                <div class="orch-node__ring"></div>
+                <span>Orchestrator</span>
+              </div>
+              <div class="orch-spokes">
+                <div class="orch-spoke">
+                  <div class="orch-spoke__line">
+                    <div class="orch-spoke__pulse"></div>
+                  </div>
+                  <div class="orch-node orch-node--leaf orch-node--violet">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5C3.96 1.5 1.5 3.96 1.5 7S3.96 12.5 7 12.5 12.5 10.04 12.5 7 10.04 1.5 7 1.5zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm0 7.1a3.6 3.6 0 0 1-3-1.6c.02-.99 2-1.53 3-1.53s2.98.54 3 1.53A3.6 3.6 0 0 1 7 11.1z" fill="currentColor"/></svg>
+                    <span>Research</span>
+                    <div class="orch-node__status orch-node__status--active"></div>
+                  </div>
+                </div>
+                <div class="orch-spoke">
+                  <div class="orch-spoke__line">
+                    <div class="orch-spoke__pulse" style="animation-delay:.4s"></div>
+                  </div>
+                  <div class="orch-node orch-node--leaf orch-node--cyan">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3.5h10M2 7h7M2 10.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>Writer</span>
+                    <div class="orch-node__status orch-node__status--active" style="animation-delay:.3s"></div>
+                  </div>
+                </div>
+                <div class="orch-spoke">
+                  <div class="orch-spoke__line">
+                    <div class="orch-spoke__pulse" style="animation-delay:.8s"></div>
+                  </div>
+                  <div class="orch-node orch-node--leaf orch-node--green">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>QA</span>
+                    <div class="orch-node__status orch-node__status--done"></div>
+                  </div>
+                </div>
+                <div class="orch-spoke">
+                  <div class="orch-spoke__line">
+                    <div class="orch-spoke__pulse" style="animation-delay:1.2s"></div>
+                  </div>
+                  <div class="orch-node orch-node--leaf orch-node--amber">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v3M7 9v3M2 7h3M9 7h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span>Deploy</span>
+                    <div class="orch-node__status orch-node__status--idle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 3 + 3 GLASS CARD GRID ─────────────────────── -->
+        <div class="features__grid stagger-children">
+
+          <!-- Card 1 -->
+          <article class="fc fc--glass glow-card reveal reveal--delay-1" data-glow-color="34,211,238">
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="fc__icon-wrap fc__icon-wrap--cyan" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 2L3 6v10l8 4 8-4V6L11 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M11 2v14M3 6l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="fc__title">Real-Time Triggers</h3>
+            <p class="fc__desc">Agents wake on events — a new Slack message, a Jira status change, an incoming email — and take action within milliseconds.</p>
+            <div class="fc__pill-row">
+              <span class="fc__pill">Webhooks</span>
+              <span class="fc__pill">Polling</span>
+              <span class="fc__pill">Cron</span>
+            </div>
+            <div class="fc__hover-bar fc__hover-bar--cyan" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="fc fc--glass glow-card reveal reveal--delay-2" data-glow-color="52,211,153">
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="fc__icon-wrap fc__icon-wrap--green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 11l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="fc__title">Enterprise Security</h3>
+            <p class="fc__desc">SOC 2 Type II certified. Data never used for training. Role-based access control, SSO, SAML, and full audit logs on every plan.</p>
+            <div class="fc__pill-row">
+              <span class="fc__pill">SOC 2</span>
+              <span class="fc__pill">SSO</span>
+              <span class="fc__pill">RBAC</span>
+            </div>
+            <div class="fc__hover-bar fc__hover-bar--green" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="fc fc--glass glow-card reveal reveal--delay-3" data-glow-color="167,139,250">
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="fc__icon-wrap fc__icon-wrap--violet" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="11" cy="11" rx="8" ry="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 11c0 2.76 3.58 5 8 5s8-2.24 8-5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 6v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M7.5 7.2v7.6M14.5 7.2v7.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+              </svg>
+            </div>
+            <h3 class="fc__title">Memory &amp; Context</h3>
+            <p class="fc__desc">Agents retain decisions, team preferences, and project history — getting meaningfully smarter with every completed workflow.</p>
+            <div class="fc__pill-row">
+              <span class="fc__pill">Long-term</span>
+              <span class="fc__pill">Per-agent</span>
+              <span class="fc__pill">Searchable</span>
+            </div>
+            <div class="fc__hover-bar fc__hover-bar--violet" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="fc fc--glass glow-card reveal reveal--delay-1" data-glow-color="251,191,36">
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="fc__icon-wrap fc__icon-wrap--amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4.5"  cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="17.5" cy="5"  r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="17.5" cy="17" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 10.2l7.5-4M7 11.8l7.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="fc__title">100+ Integrations</h3>
+            <p class="fc__desc">Native OAuth connections to GitHub, Notion, Slack, Linear, HubSpot, Salesforce, and a REST API for anything your stack needs.</p>
+            <div class="fc__pill-row">
+              <span class="fc__pill">OAuth</span>
+              <span class="fc__pill">REST</span>
+              <span class="fc__pill">GraphQL</span>
+            </div>
+            <div class="fc__hover-bar fc__hover-bar--amber" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="fc fc--glass glow-card reveal reveal--delay-2" data-glow-color="248,113,113">
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="fc__icon-wrap fc__icon-wrap--red" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 16l4-4 3 3 4-5 5 6H3z" fill="currentColor" opacity=".2"/>
+                <path d="M3 16l4-4 3 3 4-5 5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 5h16M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+              </svg>
+            </div>
+            <h3 class="fc__title">Analytics Dashboard</h3>
+            <p class="fc__desc">See exactly what each agent did, why, and how long it took. Built-in ROI calculator shows real time saved across your whole org.</p>
+            <div class="fc__pill-row">
+              <span class="fc__pill">ROI tracking</span>
+              <span class="fc__pill">Logs</span>
+              <span class="fc__pill">Export</span>
+            </div>
+            <div class="fc__hover-bar fc__hover-bar--red" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="fc fc--glass glow-card reveal reveal--delay-3" data-glow-color="104,85,246">
+            <div class="glow-card__spotlight" aria-hidden="true"></div>
+            <div class="fc__icon-wrap fc__icon-wrap--violet" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="6" width="6" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="14" y="10" width="6" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="8" y="2" width="6" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 9h2M12 5h2M8 13h6M11 8v2M11 16v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+              </svg>
+            </div>
+            <h3 class="fc__title">No-Code Builder</h3>
+            <p class="fc__desc">Design, connect, and deploy custom agents visually. Drag-and-drop workflow canvas lets your whole team build without writing a single line of code.</p>
+            <div class="fc__pill-row">
+              <span class="fc__pill">Visual</span>
+              <span class="fc__pill">Templates</span>
+              <span class="fc__pill">Shareable</span>
+            </div>
+            <div class="fc__hover-bar fc__hover-bar--violet" aria-hidden="true"></div>
+          </article>
+
+        </div><!-- /features__grid -->
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         WORKFLOW — HOW IT WORKS
+    ════════════════════════════════════════════════════════ -->
+    <section class="section workflow" id="workflow" aria-label="How it works">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="section-header reveal">
+          <p class="section-label">How It Works</p>
+          <h2 class="section-headline">From idea to automation<br/>in four steps</h2>
+          <p class="section-subline">No engineers. No complex setup. Just describe what you need — NovaMind does the rest.</p>
+        </div>
+
+        <!-- ── STEP TABS (interactive selector) ────────────── -->
+        <div class="wf-tabs reveal" role="tablist" aria-label="Workflow steps">
+
+          <div class="wf-tabs__track" aria-hidden="true">
+            <!-- SVG progress line — drawn by JS on active step change -->
+            <svg class="wf-tabs__line-svg" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="1" x2="1000" y2="1" class="wf-line-bg"/>
+              <line x1="0" y1="1" x2="1000" y2="1" class="wf-line-fg" id="wfProgressLine"/>
+            </svg>
+          </div>
+
+          <!-- Tab 1 -->
+          <button class="wf-tab wf-tab--active" id="tab-1" role="tab"
+            aria-selected="true" aria-controls="panel-1" data-step="1">
+            <div class="wf-tab__bubble" aria-hidden="true">
+              <div class="wf-tab__bubble-ring"></div>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10a6 6 0 1 1 12 0A6 6 0 0 1 4 10z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 7v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 4.5C4.8 2.9 7.3 2 10 2s5.2.9 7 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".4"/>
+              </svg>
+            </div>
+            <div class="wf-tab__label">
+              <span class="wf-tab__num">01</span>
+              <span class="wf-tab__name">Connect</span>
+            </div>
+          </button>
+
+          <!-- Tab 2 -->
+          <button class="wf-tab" id="tab-2" role="tab"
+            aria-selected="false" aria-controls="panel-2" data-step="2">
+            <div class="wf-tab__bubble" aria-hidden="true">
+              <div class="wf-tab__bubble-ring"></div>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 6h12M4 10h8M4 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="16" cy="14" r="3" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M16 12.8v1.2l.8.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="wf-tab__label">
+              <span class="wf-tab__num">02</span>
+              <span class="wf-tab__name">Define</span>
+            </div>
+          </button>
+
+          <!-- Tab 3 -->
+          <button class="wf-tab" id="tab-3" role="tab"
+            aria-selected="false" aria-controls="panel-3" data-step="3">
+            <div class="wf-tab__bubble" aria-hidden="true">
+              <div class="wf-tab__bubble-ring"></div>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3L3 7v6l7 4 7-4V7L10 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M3 7l7 4 7-4" stroke="currentColor" stroke-width="1.3" opacity=".4"/>
+                <path d="M10 11v6" stroke="currentColor" stroke-width="1.3" opacity=".4"/>
+              </svg>
+            </div>
+            <div class="wf-tab__label">
+              <span class="wf-tab__num">03</span>
+              <span class="wf-tab__name">Review</span>
+            </div>
+          </button>
+
+          <!-- Tab 4 -->
+          <button class="wf-tab" id="tab-4" role="tab"
+            aria-selected="false" aria-controls="panel-4" data-step="4">
+            <div class="wf-tab__bubble" aria-hidden="true">
+              <div class="wf-tab__bubble-ring"></div>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2v4M10 14v4M2 10h4M14 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="10" cy="10" r="3.5" fill="currentColor" opacity=".15"/>
+                <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="wf-tab__label">
+              <span class="wf-tab__num">04</span>
+              <span class="wf-tab__name">Ship</span>
+            </div>
+          </button>
+
+        </div><!-- /wf-tabs -->
+
+        <!-- ── STEP PANELS ──────────────────────────────────── -->
+        <div class="wf-panels">
+
+          <!-- Panel 1: Connect -->
+          <div class="wf-panel wf-panel--active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <div class="wf-panel__content">
+
+              <div class="wf-panel__copy">
+                <div class="wf-panel__step-tag">Step 01</div>
+                <h3 class="wf-panel__title">Connect your entire stack in one click</h3>
+                <p class="wf-panel__desc">
+                  OAuth into your existing tools — Slack, Notion, GitHub, Jira, Salesforce, and 97 more. NovaMind reads your live data immediately, with zero data migration and no infrastructure changes required.
+                </p>
+                <ul class="wf-panel__checklist">
+                  <li><span class="wf-check" aria-hidden="true"></span>One-click OAuth for every major platform</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>Read-only access by default — you grant write permissions per agent</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>Data stays in your region, encrypted at rest and in transit</li>
+                </ul>
+                <div class="wf-panel__time-badge">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M7 4.5V7l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Takes about 3 minutes
+                </div>
+              </div>
+
+              <div class="wf-panel__visual">
+                <!-- Integration grid mini-UI -->
+                <div class="wf-visual-card wf-visual-card--connect">
+                  <div class="wvc__header">
+                    <span class="wvc__title">Connected integrations</span>
+                    <span class="wvc__badge wvc__badge--green">● Live</span>
+                  </div>
+                  <div class="wvc__integrations" id="integrationGrid">
+                    <div class="wvc__int wvc__int--active" style="--delay:0s">
+                      <div class="wvc__int-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">Sl</div>
+                      <span>Slack</span>
+                      <div class="wvc__int-check">✓</div>
+                    </div>
+                    <div class="wvc__int wvc__int--active" style="--delay:.15s">
+                      <div class="wvc__int-icon" style="background:linear-gradient(135deg,#059669,#34d399)">No</div>
+                      <span>Notion</span>
+                      <div class="wvc__int-check">✓</div>
+                    </div>
+                    <div class="wvc__int wvc__int--active" style="--delay:.3s">
+                      <div class="wvc__int-icon" style="background:linear-gradient(135deg,#0369a1,#38bdf8)">Ji</div>
+                      <span>Jira</span>
+                      <div class="wvc__int-check">✓</div>
+                    </div>
+                    <div class="wvc__int wvc__int--active" style="--delay:.45s">
+                      <div class="wvc__int-icon" style="background:linear-gradient(135deg,#374151,#9ca3af)">Gh</div>
+                      <span>GitHub</span>
+                      <div class="wvc__int-check">✓</div>
+                    </div>
+                    <div class="wvc__int wvc__int--active" style="--delay:.6s">
+                      <div class="wvc__int-icon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">Sf</div>
+                      <span>Salesforce</span>
+                      <div class="wvc__int-check">✓</div>
+                    </div>
+                    <div class="wvc__int wvc__int--connecting" style="--delay:.75s">
+                      <div class="wvc__int-icon" style="background:linear-gradient(135deg,#be185d,#f472b6)">Li</div>
+                      <span>Linear</span>
+                      <div class="wvc__int-spinner"></div>
+                    </div>
+                  </div>
+                  <div class="wvc__footer">
+                    <span class="wvc__footer-txt">5 of 100+ connected</span>
+                    <button class="wvc__add-btn">+ Add more</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Panel 2: Define -->
+          <div class="wf-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <div class="wf-panel__content">
+
+              <div class="wf-panel__copy">
+                <div class="wf-panel__step-tag">Step 02</div>
+                <h3 class="wf-panel__title">Describe your workflow in plain English</h3>
+                <p class="wf-panel__desc">
+                  No code, no YAML, no flowchart builders. Just type what you want automated. NovaMind's intent engine translates your words into a precise agent workflow — and shows you exactly what it understood before running.
+                </p>
+                <ul class="wf-panel__checklist">
+                  <li><span class="wf-check" aria-hidden="true"></span>Natural language → agent plan in under 5 seconds</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>50+ pre-built templates for common use cases</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>Edit, refine, or fork any plan before it runs</li>
+                </ul>
+                <div class="wf-panel__time-badge">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M7 4.5V7l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Takes about 2 minutes
+                </div>
+              </div>
+
+              <div class="wf-panel__visual">
+                <!-- Prompt input mini-UI -->
+                <div class="wv-prompt">
+                  <div class="wvp__header">
+                    <span class="wvc__badge wvc__badge--violet">✦ AI Intent Engine</span>
+                  </div>
+                  <div class="wvp__input-wrap">
+                    <div class="wvp__label">Describe your workflow</div>
+                    <div class="wvp__textarea" id="promptTypewriter" aria-live="polite">
+                      <span id="promptText"></span><span class="wvp__cursor" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <div class="wvp__plan">
+                    <div class="wvp__plan-label">Agent plan generated</div>
+                    <div class="wvp__plan-steps">
+                      <div class="wvp__ps"><span class="wvp__ps-n">1</span>Read Slack #standup daily at 9am</div>
+                      <div class="wvp__ps"><span class="wvp__ps-n">2</span>Summarise blockers &amp; action items</div>
+                      <div class="wvp__ps"><span class="wvp__ps-n">3</span>Post summary to Notion project page</div>
+                      <div class="wvp__ps"><span class="wvp__ps-n">4</span>Create Jira tickets for each blocker</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Panel 3: Review -->
+          <div class="wf-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <div class="wf-panel__content">
+
+              <div class="wf-panel__copy">
+                <div class="wf-panel__step-tag">Step 03</div>
+                <h3 class="wf-panel__title">Review every action before it runs</h3>
+                <p class="wf-panel__desc">
+                  Agents never act unilaterally on consequential tasks. Every output is surfaced for your review first — with a clear explanation of what was done and why. One click to approve, one click to reject or edit.
+                </p>
+                <ul class="wf-panel__checklist">
+                  <li><span class="wf-check" aria-hidden="true"></span>Full reasoning trace — see exactly why the agent decided each step</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>Inline editing before any action is committed</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>Auto-approve mode available for trusted, repetitive tasks</li>
+                </ul>
+                <div class="wf-panel__time-badge">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M7 4.5V7l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Takes about 30 seconds
+                </div>
+              </div>
+
+              <div class="wf-panel__visual">
+                <!-- Approval card mini-UI -->
+                <div class="wv-approval">
+                  <div class="wva__header">
+                    <div class="wva__agent-icon" aria-hidden="true">🤖</div>
+                    <div>
+                      <div class="wva__agent-name">Standup Agent</div>
+                      <div class="wva__agent-sub">Awaiting your approval · 3 actions</div>
+                    </div>
+                    <span class="wvc__badge wvc__badge--amber">Pending</span>
+                  </div>
+                  <div class="wva__actions">
+                    <div class="wva__action wva__action--done">
+                      <div class="wva__action-icon wva__action-icon--done">✓</div>
+                      <div class="wva__action-body">
+                        <div class="wva__action-title">Summarised Slack thread</div>
+                        <div class="wva__action-meta">34 messages → 4 action items</div>
+                      </div>
+                    </div>
+                    <div class="wva__action wva__action--pending">
+                      <div class="wva__action-icon wva__action-icon--pending">!</div>
+                      <div class="wva__action-body">
+                        <div class="wva__action-title">Create 4 Jira tickets</div>
+                        <div class="wva__action-meta">Titles visible below — click to edit</div>
+                      </div>
+                    </div>
+                    <div class="wva__action wva__action--locked">
+                      <div class="wva__action-icon wva__action-icon--locked">⋯</div>
+                      <div class="wva__action-body">
+                        <div class="wva__action-title">Post Notion summary</div>
+                        <div class="wva__action-meta">Runs after approval above</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wva__btns">
+                    <button class="wva__btn wva__btn--approve">✓ Approve all</button>
+                    <button class="wva__btn wva__btn--edit">Edit</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Panel 4: Ship -->
+          <div class="wf-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+            <div class="wf-panel__content">
+
+              <div class="wf-panel__copy">
+                <div class="wf-panel__step-tag">Step 04</div>
+                <h3 class="wf-panel__title">Ship, learn, and get smarter every run</h3>
+                <p class="wf-panel__desc">
+                  Approve once and agents run continuously. They learn from your edits and feedback, surfacing fewer low-confidence decisions over time. Your org's ROI compounds automatically — no manual retraining needed.
+                </p>
+                <ul class="wf-panel__checklist">
+                  <li><span class="wf-check" aria-hidden="true"></span>Continuous improvement from every approval or rejection</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>ROI dashboard shows hours saved per workflow, per week</li>
+                  <li><span class="wf-check" aria-hidden="true"></span>Full audit log — every action, timestamped and reversible</li>
+                </ul>
+                <div class="wf-panel__time-badge">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 10l3-3 2.5 2.5 4.5-5L14 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Runs automatically after setup
+                </div>
+              </div>
+
+              <div class="wf-panel__visual">
+                <!-- Live stats card mini-UI -->
+                <div class="wv-stats">
+                  <div class="wvs__header">
+                    <span class="wvc__title">Standup Agent — this week</span>
+                    <span class="wvc__badge wvc__badge--green">● Active</span>
+                  </div>
+                  <div class="wvs__metrics">
+                    <div class="wvs__metric">
+                      <div class="wvs__val" id="shipVal1">0</div>
+                      <div class="wvs__lbl">Runs completed</div>
+                    </div>
+                    <div class="wvs__metric">
+                      <div class="wvs__val" id="shipVal2">0h</div>
+                      <div class="wvs__lbl">Hours saved</div>
+                    </div>
+                    <div class="wvs__metric">
+                      <div class="wvs__val" id="shipVal3">0%</div>
+                      <div class="wvs__lbl">Accuracy</div>
+                    </div>
+                  </div>
+                  <div class="wvs__bar-wrap">
+                    <div class="wvs__bar-label">Daily runs</div>
+                    <div class="wvs__bars" id="shipBars" aria-hidden="true"></div>
+                  </div>
+                  <div class="wvs__learn">
+                    <div class="wvs__learn-icon" aria-hidden="true">↑</div>
+                    <span>Accuracy improved <strong>+4.2%</strong> since last week — 3 corrections learned</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /wf-panels -->
+
+        <!-- ── BOTTOM MINI-STEP SUMMARY (always visible) ─── -->
+        <div class="wf-summary stagger-children reveal">
+          <div class="wf-summary__step">
+            <div class="wf-summary__icon wf-summary__icon--violet" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 8.5l2 2 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="wf-summary__title">Connect</div>
+              <div class="wf-summary__sub">100+ integrations</div>
+            </div>
+          </div>
+          <div class="wf-summary__arrow" aria-hidden="true">→</div>
+          <div class="wf-summary__step">
+            <div class="wf-summary__icon wf-summary__icon--cyan" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M3 8h7M3 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="wf-summary__title">Define</div>
+              <div class="wf-summary__sub">Plain English</div>
+            </div>
+          </div>
+          <div class="wf-summary__arrow" aria-hidden="true">→</div>
+          <div class="wf-summary__step">
+            <div class="wf-summary__icon wf-summary__icon--amber" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.5 4.5H14l-3.6 2.6 1.4 4.4L8 11.1 4.2 13.5l1.4-4.4L2 6.5h4.5L8 2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="wf-summary__title">Review</div>
+              <div class="wf-summary__sub">Human-in-loop</div>
+            </div>
+          </div>
+          <div class="wf-summary__arrow" aria-hidden="true">→</div>
+          <div class="wf-summary__step">
+            <div class="wf-summary__icon wf-summary__icon--green" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 10.5l2.5-2.5 2 2 3.5-4L13 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="wf-summary__title">Ship</div>
+              <div class="wf-summary__sub">Auto-improving</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         TESTIMONIALS
+    ════════════════════════════════════════════════════════ -->
+    <section class="section testimonials" id="testimonials" aria-label="Customer testimonials">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="section-header reveal">
+          <p class="section-label">Testimonials</p>
+          <h2 class="section-headline">Loved by teams who ship fast</h2>
+          <p class="section-subline">Don't take our word for it. Here's what the people who use NovaMind every day actually say.</p>
+        </div>
+
+        <!-- ── SOCIAL PROOF BAR ──────────────────────────── -->
+        <div class="tsm-proof-bar reveal">
+          <div class="tsm-proof-bar__rating">
+            <div class="tsm-proof-bar__stars" aria-label="4.9 out of 5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span>
+              <span class="tsm-star--half">★</span>
+            </div>
+            <span class="tsm-proof-bar__score">4.9 / 5</span>
+          </div>
+          <div class="tsm-proof-bar__divider" aria-hidden="true"></div>
+          <div class="tsm-proof-bar__stat">
+            <strong>2,400+</strong> verified reviews
+          </div>
+          <div class="tsm-proof-bar__divider" aria-hidden="true"></div>
+          <div class="tsm-proof-bar__platforms">
+            <span class="tsm-platform-chip">G2</span>
+            <span class="tsm-platform-chip">Product Hunt</span>
+            <span class="tsm-platform-chip">Capterra</span>
+          </div>
+        </div>
+
+        <!-- ── FEATURED PULL-QUOTE (full-width spotlight) ── -->
+        <div class="tsm-spotlight reveal">
+          <div class="tsm-spotlight__quote-mark" aria-hidden="true">
+            <svg width="48" height="36" viewBox="0 0 48 36" fill="none">
+              <path d="M0 36V22.5C0 16.1 1.8 10.8 5.4 6.6 9 2.2 14.2 0 21 0l2.4 4.2C18.6 5.4 15.4 7.4 13.2 10.2 11 13 10 16 10 19.2h8V36H0zm26 0V22.5C26 16.1 27.8 10.8 31.4 6.6 35 2.2 40.2 0 47 0l1.4 4.2C43.6 5.4 40.4 7.4 38.2 10.2 36 13 35 16 35 19.2h8V36H26z" fill="currentColor"/>
+            </svg>
+          </div>
+          <blockquote class="tsm-spotlight__text">
+            We went from spending two full days a week on manual reporting to zero. The agents handle everything — Slack summaries, Notion pages, Jira tickets. It felt like hiring three people at once.
+          </blockquote>
+          <div class="tsm-spotlight__author">
+            <div class="tsm-avatar tsm-avatar--lg" style="--av-from:#7c3aed;--av-to:#a78bfa" aria-hidden="true">
+              <span>SC</span>
+            </div>
+            <div class="tsm-spotlight__author-info">
+              <div class="tsm-spotlight__name">Sarah Chen</div>
+              <div class="tsm-spotlight__role">Head of Operations</div>
+              <div class="tsm-spotlight__company-chip">
+                <div class="tsm-company-dot" style="background:#7c3aed" aria-hidden="true"></div>
+                Lattice
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── THREE FEATURED CARDS ──────────────────────── -->
+        <div class="tsm-grid stagger-children">
+
+          <!-- Card 1 -->
+          <article class="tsm-card reveal reveal--delay-1" aria-label="Testimonial from Marcus Webb">
+            <!-- Decorative quote mark -->
+            <div class="tsm-card__quote-mark" aria-hidden="true">
+              <svg width="28" height="22" viewBox="0 0 48 36" fill="none">
+                <path d="M0 36V22.5C0 16.1 1.8 10.8 5.4 6.6 9 2.2 14.2 0 21 0l2.4 4.2C18.6 5.4 15.4 7.4 13.2 10.2 11 13 10 16 10 19.2h8V36H0zm26 0V22.5C26 16.1 27.8 10.8 31.4 6.6 35 2.2 40.2 0 47 0l1.4 4.2C43.6 5.4 40.4 7.4 38.2 10.2 36 13 35 16 35 19.2h8V36H26z" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <!-- Stars -->
+            <div class="tsm-card__stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+
+            <!-- Quote -->
+            <blockquote class="tsm-card__quote">
+              We replaced two full-time data entry roles. The team was redeployed to strategy work. Morale went up, output tripled — and NovaMind paid for itself in the first month.
+            </blockquote>
+
+            <!-- Tag -->
+            <div class="tsm-card__tag">
+              <span class="tsm-tag tsm-tag--cyan">Engineering</span>
+              <span class="tsm-card__metric">3× output increase</span>
+            </div>
+
+            <!-- Author -->
+            <div class="tsm-card__author">
+              <div class="tsm-avatar" style="--av-from:#0891b2;--av-to:#22d3ee" aria-hidden="true">
+                <span>MW</span>
+              </div>
+              <div class="tsm-card__author-info">
+                <div class="tsm-card__name">Marcus Webb</div>
+                <div class="tsm-card__role">VP Engineering</div>
+                <div class="tsm-card__company">Rippling</div>
+              </div>
+              <div class="tsm-card__company-logo" aria-hidden="true">
+                <div class="tsm-logo-shape tsm-logo-shape--cyan">R</div>
+              </div>
+            </div>
+
+            <!-- Hover accent line -->
+            <div class="tsm-card__accent-line" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 2 — Featured / elevated -->
+          <article class="tsm-card tsm-card--featured reveal reveal--delay-2" aria-label="Testimonial from Priya Anand">
+            <div class="tsm-card__featured-badge">Featured</div>
+
+            <div class="tsm-card__quote-mark tsm-card__quote-mark--featured" aria-hidden="true">
+              <svg width="28" height="22" viewBox="0 0 48 36" fill="none">
+                <path d="M0 36V22.5C0 16.1 1.8 10.8 5.4 6.6 9 2.2 14.2 0 21 0l2.4 4.2C18.6 5.4 15.4 7.4 13.2 10.2 11 13 10 16 10 19.2h8V36H0zm26 0V22.5C26 16.1 27.8 10.8 31.4 6.6 35 2.2 40.2 0 47 0l1.4 4.2C43.6 5.4 40.4 7.4 38.2 10.2 36 13 35 16 35 19.2h8V36H26z" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <div class="tsm-card__stars tsm-card__stars--featured" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+
+            <blockquote class="tsm-card__quote tsm-card__quote--featured">
+              The setup took 8 minutes. I'm not exaggerating. By minute 9 it was reading our Notion docs and writing Jira tickets. I've never had a tool actually do what it promises on the first try.
+            </blockquote>
+
+            <div class="tsm-card__tag">
+              <span class="tsm-tag tsm-tag--violet">Product</span>
+              <span class="tsm-card__metric">8 min setup</span>
+            </div>
+
+            <div class="tsm-card__author">
+              <div class="tsm-avatar tsm-avatar--featured" style="--av-from:#d97706;--av-to:#fbbf24" aria-hidden="true">
+                <span>PA</span>
+              </div>
+              <div class="tsm-card__author-info">
+                <div class="tsm-card__name">Priya Anand</div>
+                <div class="tsm-card__role">Product Lead</div>
+                <div class="tsm-card__company">Loom</div>
+              </div>
+              <div class="tsm-card__company-logo" aria-hidden="true">
+                <div class="tsm-logo-shape tsm-logo-shape--amber">L</div>
+              </div>
+            </div>
+
+            <div class="tsm-card__accent-line tsm-card__accent-line--featured" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="tsm-card reveal reveal--delay-3" aria-label="Testimonial from Amelia Torres">
+            <div class="tsm-card__quote-mark" aria-hidden="true">
+              <svg width="28" height="22" viewBox="0 0 48 36" fill="none">
+                <path d="M0 36V22.5C0 16.1 1.8 10.8 5.4 6.6 9 2.2 14.2 0 21 0l2.4 4.2C18.6 5.4 15.4 7.4 13.2 10.2 11 13 10 16 10 19.2h8V36H0zm26 0V22.5C26 16.1 27.8 10.8 31.4 6.6 35 2.2 40.2 0 47 0l1.4 4.2C43.6 5.4 40.4 7.4 38.2 10.2 36 13 35 16 35 19.2h8V36H26z" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <div class="tsm-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+
+            <blockquote class="tsm-card__quote">
+              I use NovaMind to run my entire post-call workflow. Notes drafted, CRM updated, follow-up email written and queued — all done before I've even closed my laptop. It's absurd how much time this saves.
+            </blockquote>
+
+            <div class="tsm-card__tag">
+              <span class="tsm-tag tsm-tag--green">Sales</span>
+              <span class="tsm-card__metric">~2h saved / call</span>
+            </div>
+
+            <div class="tsm-card__author">
+              <div class="tsm-avatar" style="--av-from:#db2777;--av-to:#f472b6" aria-hidden="true">
+                <span>AT</span>
+              </div>
+              <div class="tsm-card__author-info">
+                <div class="tsm-card__name">Amelia Torres</div>
+                <div class="tsm-card__role">Account Executive</div>
+                <div class="tsm-card__company">HubSpot</div>
+              </div>
+              <div class="tsm-card__company-logo" aria-hidden="true">
+                <div class="tsm-logo-shape tsm-logo-shape--pink">H</div>
+              </div>
+            </div>
+
+            <div class="tsm-card__accent-line" aria-hidden="true"></div>
+          </article>
+
+        </div><!-- /tsm-grid -->
+
+        <!-- ── MINI QUOTE STRIP (secondary voices) ──────── -->
+        <div class="tsm-strip reveal">
+          <div class="tsm-strip__item">
+            <div class="tsm-avatar tsm-avatar--sm" style="--av-from:#059669;--av-to:#34d399" aria-hidden="true"><span>DP</span></div>
+            <div class="tsm-strip__body">
+              <span class="tsm-strip__quote">"Security approved it in the same meeting as the demo. That has never happened."</span>
+              <span class="tsm-strip__credit">Daniel Park, CTO · Clause</span>
+            </div>
+          </div>
+          <div class="tsm-strip__divider" aria-hidden="true"></div>
+          <div class="tsm-strip__item">
+            <div class="tsm-avatar tsm-avatar--sm" style="--av-from:#4f46e5;--av-to:#818cf8" aria-hidden="true"><span>JK</span></div>
+            <div class="tsm-strip__body">
+              <span class="tsm-strip__quote">"Best ROI we've seen from any SaaS tool in three years. Not even close."</span>
+              <span class="tsm-strip__credit">Jordan Kim, COO · Merge</span>
+            </div>
+          </div>
+          <div class="tsm-strip__divider" aria-hidden="true"></div>
+          <div class="tsm-strip__item">
+            <div class="tsm-avatar tsm-avatar--sm" style="--av-from:#0e7490;--av-to:#22d3ee" aria-hidden="true"><span>RL</span></div>
+            <div class="tsm-strip__body">
+              <span class="tsm-strip__quote">"We onboarded a 40-person ops team in a single afternoon. Docs wrote themselves."</span>
+              <span class="tsm-strip__credit">Rachel Lee, VP Ops · Supabase</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         PRICING
+    ════════════════════════════════════════════════════════ -->
+    <section class="section pricing" id="pricing" aria-label="Pricing plans">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Pricing</p>
+          <h2 class="section-headline">Simple, transparent pricing</h2>
+          <p class="section-subline">No hidden fees. Cancel anytime.</p>
+        </div>
+        <div class="pricing__toggle reveal">
+          <span class="toggle-label">Monthly</span>
+          <button class="toggle-switch" id="billingToggle" role="switch" aria-checked="false" aria-label="Toggle annual billing">
+            <span class="toggle-switch__thumb"></span>
+          </button>
+          <span class="toggle-label">Annual <span class="toggle-badge">Save 20%</span></span>
+        </div>
+        <div class="pricing__cards stagger-children">
+          <div class="pricing-card reveal reveal--delay-1">
+            <div class="pricing-card__header">
+              <h3 class="pricing-card__plan">Starter</h3>
+              <p class="pricing-card__tagline">For individuals and small teams</p>
+              <div class="pricing-card__price">
+                <span class="price__currency">$</span>
+                <span class="price__amount" data-monthly="29" data-annual="23">29</span>
+                <span class="price__period">/mo</span>
+              </div>
+            </div>
+            <ul class="pricing-card__features">
+              <li class="pricing-feature pricing-feature--included">5 active agents</li>
+              <li class="pricing-feature pricing-feature--included">10 integrations</li>
+              <li class="pricing-feature pricing-feature--included">500 tasks/month</li>
+              <li class="pricing-feature pricing-feature--included">7-day audit log</li>
+              <li class="pricing-feature pricing-feature--excluded">Multi-agent orchestration</li>
+              <li class="pricing-feature pricing-feature--excluded">SSO &amp; SAML</li>
+            </ul>
+            <a href="#" class="btn btn--outline btn--full">Get started</a>
+          </div>
+          <div class="pricing-card pricing-card--featured reveal reveal--delay-2">
+            <div class="pricing-card__badge">Most Popular</div>
+            <div class="pricing-card__header">
+              <h3 class="pricing-card__plan">Pro</h3>
+              <p class="pricing-card__tagline">For growing teams moving fast</p>
+              <div class="pricing-card__price">
+                <span class="price__currency">$</span>
+                <span class="price__amount" data-monthly="89" data-annual="71">89</span>
+                <span class="price__period">/mo</span>
+              </div>
+            </div>
+            <ul class="pricing-card__features">
+              <li class="pricing-feature pricing-feature--included">Unlimited agents</li>
+              <li class="pricing-feature pricing-feature--included">All integrations</li>
+              <li class="pricing-feature pricing-feature--included">10,000 tasks/month</li>
+              <li class="pricing-feature pricing-feature--included">90-day audit log</li>
+              <li class="pricing-feature pricing-feature--included">Multi-agent orchestration</li>
+              <li class="pricing-feature pricing-feature--excluded">SSO &amp; SAML</li>
+            </ul>
+            <a href="#" class="btn btn--primary btn--full">Get started</a>
+          </div>
+          <div class="pricing-card reveal reveal--delay-3">
+            <div class="pricing-card__header">
+              <h3 class="pricing-card__plan">Enterprise</h3>
+              <p class="pricing-card__tagline">For organisations with custom needs</p>
+              <div class="pricing-card__price">
+                <span class="price__amount price__amount--text">Custom</span>
+              </div>
+            </div>
+            <ul class="pricing-card__features">
+              <li class="pricing-feature pricing-feature--included">Everything in Pro</li>
+              <li class="pricing-feature pricing-feature--included">Unlimited tasks</li>
+              <li class="pricing-feature pricing-feature--included">Dedicated SLA</li>
+              <li class="pricing-feature pricing-feature--included">SSO &amp; SAML</li>
+              <li class="pricing-feature pricing-feature--included">Custom contracts</li>
+              <li class="pricing-feature pricing-feature--included">Onboarding support</li>
+            </ul>
+            <a href="#" class="btn btn--outline btn--full">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         CTA — FINAL CONVERSION SECTION
+    ════════════════════════════════════════════════════════ -->
+    <section class="cta" id="cta" aria-label="Start your free trial">
+
+      <!-- Canvas for particle animation -->
+      <canvas class="cta__canvas" id="ctaCanvas" aria-hidden="true"></canvas>
+
+      <!-- Mesh gradient layers -->
+      <div class="cta__mesh" aria-hidden="true">
+        <div class="cta__mesh-orb cta__mesh-orb--1"></div>
+        <div class="cta__mesh-orb cta__mesh-orb--2"></div>
+        <div class="cta__mesh-orb cta__mesh-orb--3"></div>
+        <div class="cta__mesh-orb cta__mesh-orb--4"></div>
+      </div>
+
+      <!-- Grid texture overlay -->
+      <div class="cta__grid" aria-hidden="true"></div>
+
+      <div class="container cta__inner">
+
+        <!-- ── TOP BADGE ───────────────────────────────────── -->
+        <div class="cta__badge reveal">
+          <span class="cta__badge-dot" aria-hidden="true"></span>
+          <span>14-day free trial</span>
+          <span class="cta__badge-sep" aria-hidden="true">·</span>
+          <span>No credit card required</span>
+        </div>
+
+        <!-- ── HEADLINE ────────────────────────────────────── -->
+        <h2 class="cta__headline reveal">
+          Stop managing work.<br/>
+          <span class="cta__headline-gradient">Start shipping it.</span>
+        </h2>
+
+        <!-- ── SUBLINE ─────────────────────────────────────── -->
+        <p class="cta__subline reveal">
+          Join over 4,200 teams who gave their workflows to NovaMind
+          and got their evenings back. Takes 8 minutes to set up.
+          Works on day one.
+        </p>
+
+        <!-- ── SIGNUP FORM ─────────────────────────────────── -->
+        <form class="cta__form reveal" id="ctaForm" novalidate aria-label="Start your free trial">
+          <div class="cta__input-wrap">
+            <div class="cta__input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="1.5" y="3.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M1.5 6l5.7 3.5a1.5 1.5 0 0 0 1.6 0L14.5 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <input
+              class="cta__input"
+              id="ctaEmail"
+              type="email"
+              placeholder="Enter your work email"
+              autocomplete="email"
+              aria-label="Work email address"
+              aria-required="true"
+            />
+            <div class="cta__input-error" id="ctaError" role="alert" aria-live="polite"></div>
+          </div>
+          <button class="cta__submit" type="submit" id="ctaSubmit">
+            <span class="cta__submit-text">Start for free</span>
+            <span class="cta__submit-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <!-- Ripple element -->
+            <span class="cta__submit-ripple" id="ctaRipple" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- Success state (hidden until form submitted) -->
+        <div class="cta__success" id="ctaSuccess" hidden aria-live="polite">
+          <div class="cta__success-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7.5 12.5l3 3 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cta__success-title">You're on the list!</div>
+            <div class="cta__success-sub">Check your inbox — we just sent your activation link.</div>
+          </div>
+        </div>
+
+        <!-- ── TRUST ROW ───────────────────────────────────── -->
+        <div class="cta__trust reveal">
+
+          <!-- Avatar cluster -->
+          <div class="cta__avatars" aria-label="Recent signups">
+            <div class="cta__av" style="--av-from:#7c3aed;--av-to:#a78bfa" aria-hidden="true">SC</div>
+            <div class="cta__av" style="--av-from:#0891b2;--av-to:#22d3ee" aria-hidden="true">MW</div>
+            <div class="cta__av" style="--av-from:#d97706;--av-to:#fbbf24" aria-hidden="true">PA</div>
+            <div class="cta__av" style="--av-from:#059669;--av-to:#34d399" aria-hidden="true">JK</div>
+            <div class="cta__av cta__av--more" aria-hidden="true">+</div>
+          </div>
+
+          <div class="cta__trust-divider" aria-hidden="true"></div>
+
+          <!-- Trust badges -->
+          <div class="cta__badges" role="list">
+            <div class="cta__trust-badge" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 1.5L2 3.5v4c0 3 2.2 5.3 5 6 2.8-.7 5-3 5-6v-4L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M4.5 7l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              SOC 2 Certified
+            </div>
+            <div class="cta__trust-badge" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="1.5" y="5.5" width="11" height="7" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              256-bit encryption
+            </div>
+            <div class="cta__trust-badge" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M4.5 7l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Cancel anytime
+            </div>
+            <div class="cta__trust-badge" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Live in 8 minutes
+            </div>
+          </div>
+        </div>
+
+        <!-- ── BRAND LOGOS ─────────────────────────────────── -->
+        <div class="cta__logos reveal">
+          <p class="cta__logos-label">Trusted by teams at</p>
+          <div class="cta__logos-row" aria-label="Company logos">
+            <span class="cta__logo-item">Vercel</span>
+            <span class="cta__logo-sep" aria-hidden="true">·</span>
+            <span class="cta__logo-item">Notion</span>
+            <span class="cta__logo-sep" aria-hidden="true">·</span>
+            <span class="cta__logo-item">Linear</span>
+            <span class="cta__logo-sep" aria-hidden="true">·</span>
+            <span class="cta__logo-item">Stripe</span>
+            <span class="cta__logo-sep" aria-hidden="true">·</span>
+            <span class="cta__logo-item">Figma</span>
+            <span class="cta__logo-sep" aria-hidden="true">·</span>
+            <span class="cta__logo-item">Loom</span>
+          </div>
+        </div>
+
+      </div><!-- /cta__inner -->
+    </section>
+
+  </main>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+
+    <!-- ── NEWSLETTER STRIP ─────────────────────────────── -->
+    <div class="footer__newsletter-strip">
+      <div class="container footer__newsletter-inner">
+        <div class="footer__newsletter-copy">
+          <h3 class="footer__newsletter-title">Stay ahead of the curve</h3>
+          <p class="footer__newsletter-sub">Product updates, AI workflow tips, and zero spam. Unsubscribe anytime.</p>
+        </div>
+        <form class="footer__newsletter-form" id="footerNewsletterForm" novalidate aria-label="Newsletter signup">
+          <div class="footer__newsletter-input-wrap">
+            <input
+              type="email"
+              class="footer__newsletter-input"
+              id="footerEmail"
+              placeholder="your@company.com"
+              autocomplete="email"
+              aria-label="Email address for newsletter"
+            />
+          </div>
+          <button type="submit" class="footer__newsletter-btn">
+            Subscribe
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="footer__newsletter-success" id="footerNlSuccess" hidden>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 7l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          You're subscribed! Talk soon.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── MAIN GRID ─────────────────────────────────────── -->
+    <div class="footer__main">
+      <div class="container footer__grid">
+
+        <!-- Col 1: Brand -->
+        <div class="footer__brand">
+
+          <!-- Logo -->
+          <a href="/" class="footer__logo" aria-label="NovaMind AI — go to homepage">
+            <div class="footer__logo-hex" aria-hidden="true"></div>
+            <span class="footer__logo-text">NovaMind</span>
+          </a>
+
+          <!-- Tagline -->
+          <p class="footer__tagline">
+            AI agents that work the way your team does — reading context, making decisions, and shipping output while you sleep.
+          </p>
+
+          <!-- Social icons -->
+          <div class="footer__socials" role="list" aria-label="Social media links">
+
+            <a href="#" class="footer__social" role="listitem" aria-label="Follow us on X (Twitter)" rel="noopener noreferrer">
+              <!-- X / Twitter -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+
+            <a href="#" class="footer__social" role="listitem" aria-label="Connect on LinkedIn" rel="noopener noreferrer">
+              <!-- LinkedIn -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+
+            <a href="#" class="footer__social" role="listitem" aria-label="View our GitHub" rel="noopener noreferrer">
+              <!-- GitHub -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </a>
+
+            <a href="#" class="footer__social" role="listitem" aria-label="Watch us on YouTube" rel="noopener noreferrer">
+              <!-- YouTube -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+
+          </div>
+
+          <!-- App store badges -->
+          <div class="footer__app-badges">
+            <a href="#" class="footer__app-badge" aria-label="Download on the App Store" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              App Store
+            </a>
+            <a href="#" class="footer__app-badge" aria-label="Get it on Google Play" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.18 23.76c.28.15.6.19.92.1l12.46-7.2-2.93-2.92-10.45 9.93v.09zM.59 1.58A1.5 1.5 0 0 0 0 2.78v18.44c0 .5.22.95.59 1.2l.1.07 10.33-10.33v-.24L.7 1.51l-.11.07zM20.99 10.32l-2.97-1.71-3.3 3.3 3.3 3.3 3-.73c.86-.5.86-1.66-.03-2.16zm-17.81 13.44z"/>
+              </svg>
+              Google Play
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Col 2: Product -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7a5 5 0 1 0 10 0A5 5 0 0 0 2 7z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Product
+          </h4>
+          <ul class="footer__links">
+            <li><a href="#features"  class="footer__link">Features</a></li>
+            <li><a href="#workflow"  class="footer__link">How it works</a></li>
+            <li><a href="#pricing"   class="footer__link">Pricing</a></li>
+            <li>
+              <a href="#" class="footer__link footer__link--new">
+                Changelog
+                <span class="footer__badge footer__badge--new">New</span>
+              </a>
+            </li>
+            <li><a href="#" class="footer__link">Roadmap</a></li>
+            <li><a href="#" class="footer__link">Integrations</a></li>
+            <li><a href="#" class="footer__link">API Reference</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solutions -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="7.5" y="1.5" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="1.5" y="7.5" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="7.5" y="7.5" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            Solutions
+          </h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">For Engineering</a></li>
+            <li><a href="#" class="footer__link">For Operations</a></li>
+            <li><a href="#" class="footer__link">For Sales</a></li>
+            <li><a href="#" class="footer__link">For Marketing</a></li>
+            <li><a href="#" class="footer__link">Enterprise</a></li>
+            <li><a href="#" class="footer__link">Startups</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Resources -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 2.5h10a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M4.5 5.5h5M4.5 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            Resources
+          </h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Documentation</a></li>
+            <li><a href="#" class="footer__link">Blog</a></li>
+            <li><a href="#" class="footer__link">Tutorials</a></li>
+            <li><a href="#" class="footer__link">Case studies</a></li>
+            <li><a href="#" class="footer__link">Community</a></li>
+            <li><a href="#" class="footer__link">Help center</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Company -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 1.5L2 4v6l5 2.5L12 10V4L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M7 1.5v11M2 4l5 2.5 5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Company
+          </h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">About us</a></li>
+            <li><a href="#" class="footer__link">Careers
+              <span class="footer__badge footer__badge--hiring">Hiring</span>
+            </a></li>
+            <li><a href="#" class="footer__link">Press kit</a></li>
+            <li><a href="#" class="footer__link">Partners</a></li>
+            <li><a href="#" class="footer__link">Contact</a></li>
+            <li><a href="#" class="footer__link">Legal</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /footer__grid -->
+    </div><!-- /footer__main -->
+
+    <!-- ── COMPLIANCE BADGE BAR ───────────────────────────── -->
+    <div class="footer__compliance">
+      <div class="container footer__compliance-inner">
+        <div class="footer__compliance-badges" role="list" aria-label="Compliance certifications">
+          <div class="footer__cert" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5L2 4v5c0 3.3 2.5 6 6 7 3.5-1 6-3.7 6-7V4L8 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M5 8.5l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            SOC 2 Type II
+          </div>
+          <div class="footer__cert" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="7" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="8" cy="11" r="1" fill="currentColor"/>
+            </svg>
+            GDPR Compliant
+          </div>
+          <div class="footer__cert" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            99.9% Uptime SLA
+          </div>
+          <div class="footer__cert" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2L3 5v4c0 2.8 2 5 5 5.5 3-.5 5-2.7 5-5.5V5L8 2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M6 8h4M8 6v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            ISO 27001
+          </div>
+          <div class="footer__cert" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M5 8h6M5 5.5h2M5 10.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            HIPAA Ready
+          </div>
+        </div>
+        <div class="footer__status-indicator">
+          <div class="footer__status-dot" aria-hidden="true"></div>
+          <a href="#" class="footer__status-link" aria-label="View system status">All systems operational</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BOTTOM BAR ────────────────────────────────────── -->
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+
+        <!-- Left: copyright -->
+        <p class="footer__copy">
+          © <span id="currentYear">2024</span> NovaMind AI, Inc. All rights reserved.
+          <span class="footer__copy-sep" aria-hidden="true">·</span>
+          Made with <span class="footer__heart" aria-label="love">♥</span> for teams who ship.
+        </p>
+
+        <!-- Centre: legal links -->
+        <nav class="footer__legal-links" aria-label="Legal">
+          <a href="#" class="footer__legal-link">Privacy Policy</a>
+          <a href="#" class="footer__legal-link">Terms of Service</a>
+          <a href="#" class="footer__legal-link">Cookie Settings</a>
+          <a href="#" class="footer__legal-link">Security</a>
+        </nav>
+
+        <!-- Right: language + theme hint -->
+        <div class="footer__meta">
+          <button class="footer__lang-btn" aria-label="Select language — currently English">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+              <ellipse cx="7" cy="7" rx="2.5" ry="5.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M1.5 5h11M1.5 9h11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            English
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2.5 4L5 6.5 7.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" hidden>↑</button>
+  <script src="script.js" defer></script>
+</body>
+</html>
